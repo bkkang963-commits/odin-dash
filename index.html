@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta http-equiv="refresh" content="10"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>오딘 5대 실시간 현황판</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#0f131a;color:#e6edf3;font-family:'Malgun Gothic','Segoe UI',sans-serif;padding:16px}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
+        background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px 18px;margin-bottom:16px}
+  .top h1{font-size:18px;color:#58a6ff}
+  .meta{font-size:13px;color:#9da7b3}
+  .meta b{color:#f0b429}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-bottom:16px}
+  .card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+  .card-head{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+  .dev-num{color:#58a6ff;font-weight:700}
+  .stage{font-size:11px;background:#21262d;color:#9da7b3;padding:2px 6px;border-radius:6px;margin-left:4px}
+  .badge{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .badge.hunt{background:#143d2b;color:#3fb950;border:1px solid #2ea043}
+  .badge.work{background:#3b2c0a;color:#f0b429;border:1px solid #d29922}
+  .badge.done{background:#1c2d4a;color:#58a6ff;border:1px solid #388bfd}
+  .thumb-wrap{width:100%;aspect-ratio:840/409;background:#090c10;border-radius:8px;overflow:hidden;border:1px solid #21262d}
+  .thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+  .char-row{display:flex;justify-content:space-between;align-items:center}
+  .char-lbl{font-size:13px;color:#c9d1d9;font-weight:600}
+  .dots{display:flex;gap:5px}
+  .dot{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+        font-size:11px;font-weight:700;background:#21262d;color:#8b949e;border:1px solid #30363d}
+  .dot.done{background:#143d2b;color:#3fb950;border-color:#2ea043}
+  .dot.cur{background:#f0b429;color:#0f131a;border-color:#f0b429}
+  .mon{font-size:12px;color:#9da7b3;background:#0d1117;padding:7px 10px;border-radius:8px;border:1px solid #21262d}
+  .logs{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:14px}
+  .logs h2{font-size:14px;color:#8b949e;margin-bottom:8px}
+  pre{font-family:Consolas,monospace;font-size:12px;line-height:1.5;color:#c9d1d9;max-height:260px;overflow:auto;white-space:pre-wrap}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>⚔️ 오딘 5대 자동 순환 실시간 현황판</h1>
+    <div class="meta">갱신: <b>2026-12-24 13:33:47</b> (10초 자동 새로고침) &nbsp;|&nbsp; 05:00 초기화까지 <b>15시간 26분</b> &nbsp;|&nbsp; 리셋 순서: 창고맡기기 → 1→2→3→4→5</div>
+  </div>
+  <div class="grid">
+        <div class="card">
+          <div class="card-head">
+            <div><span class="dev-num">#2</span> <b>imp</b> <span class="stage">3단계</span></div>
+            <span class="badge hunt">공허 사냥중 (60분)</span>
+          </div>
+          <div class="thumb-wrap"><img src="thumbs/imp.jpg?t=1798086827" alt="imp" onerror="this.style.opacity=0.2"/></div>
+          <div class="char-row">
+            <span class="char-lbl">5번 / 5번 캐릭</span>
+            <div class="dots"><span class="dot done">1</span><span class="dot done">2</span><span class="dot done">3</span><span class="dot done">4</span><span class="dot cur">5</span></div>
+          </div>
+          <div class="mon">복구: 타이틀/재접속/캐릭선택 화면 → 접속 클릭 중</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><span class="dev-num">#3</span> <b>15</b> <span class="stage">4단계</span></div>
+            <span class="badge hunt">지하감옥3층 사냥 (33분)</span>
+          </div>
+          <div class="thumb-wrap"><img src="thumbs/15.jpg?t=1798086827" alt="15" onerror="this.style.opacity=0.2"/></div>
+          <div class="char-row">
+            <span class="char-lbl">5번 / 5번 캐릭</span>
+            <div class="dots"><span class="dot done">1</span><span class="dot done">2</span><span class="dot done">3</span><span class="dot done">4</span><span class="dot cur">5</span></div>
+          </div>
+          <div class="mon">감시: 던전 사냥중 [AUTO ON / g=210]</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><span class="dev-num">#4</span> <b>48</b> <span class="stage">4단계</span></div>
+            <span class="badge hunt">공허 사냥중 (25분)</span>
+          </div>
+          <div class="thumb-wrap"><img src="thumbs/48.jpg?t=1798086827" alt="48" onerror="this.style.opacity=0.2"/></div>
+          <div class="char-row">
+            <span class="char-lbl">5번 / 5번 캐릭</span>
+            <div class="dots"><span class="dot done">1</span><span class="dot done">2</span><span class="dot done">3</span><span class="dot done">4</span><span class="dot cur">5</span></div>
+          </div>
+          <div class="mon">감시: 던전 사냥중 [AUTO ON / g=89]</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><span class="dev-num">#5</span> <b>s9plus</b> <span class="stage">4단계</span></div>
+            <span class="badge hunt">난쟁이 사냥중 (21분)</span>
+          </div>
+          <div class="thumb-wrap"><img src="thumbs/s9plus.jpg?t=1798086827" alt="s9plus" onerror="this.style.opacity=0.2"/></div>
+          <div class="char-row">
+            <span class="char-lbl">4번 / 5번 캐릭</span>
+            <div class="dots"><span class="dot done">1</span><span class="dot done">2</span><span class="dot done">3</span><span class="dot cur">4</span><span class="dot">5</span></div>
+          </div>
+          <div class="mon">감시: 던전 사냥중 [AUTO ON / g=16]</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><span class="dev-num">#6</span> <b>49</b> <span class="stage">4단계</span></div>
+            <span class="badge hunt">난쟁이 사냥중 (28분)</span>
+          </div>
+          <div class="thumb-wrap"><img src="thumbs/49.jpg?t=1798086827" alt="49" onerror="this.style.opacity=0.2"/></div>
+          <div class="char-row">
+            <span class="char-lbl">4번 / 5번 캐릭</span>
+            <div class="dots"><span class="dot done">1</span><span class="dot done">2</span><span class="dot done">3</span><span class="dot cur">4</span><span class="dot">5</span></div>
+          </div>
+          <div class="mon">감시: 던전 사냥중 [AUTO ON / g=83]</div>
+        </div></div>
+  <div class="logs">
+    <h2>📋 최근 동작 로그 (최신순 30줄)</h2>
+    <pre>[13:33:17] [#2 imp] 비전투/타이틀/로딩 화면 → 타이틀·재접속·접속 클릭 시도
+[13:29:57] [#4 48] 절전모드 감지 → 밀어서 해제
+[13:29:57] [#4 48] 공허의 유적 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:29:05] [#5 s9plus] 절전모드 감지 → 밀어서 해제
+[13:29:05] [#5 s9plus] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:28:40] [#6 49] 절전모드 감지 → 밀어서 해제
+[13:28:40] [#6 49] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:24:25] [#4 48] 절전모드 감지 → 밀어서 해제
+[13:24:25] [#4 48] 공허의 유적 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:24:00] [#5 s9plus] 절전모드 감지 → 밀어서 해제
+[13:24:00] [#5 s9plus] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:22:42] [#6 49] 절전모드 감지 → 밀어서 해제
+[13:22:42] [#6 49] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:18:54] [#4 48] 절전모드 감지 → 밀어서 해제
+[13:18:54] [#4 48] 공허의 유적 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:18:41] [#5 s9plus] 절전모드 감지 → 밀어서 해제
+[13:18:41] [#5 s9plus] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:16:44] [#6 49] 절전모드 감지 → 밀어서 해제
+[13:16:44] [#6 49] 난쟁이 비밀통로 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:13:39] [#4 48] 절전모드 감지 → 밀어서 해제
+[13:13:39] [#4 48] 공허의 유적 절전모드 중 비전투(마을 귀환 등) 감지 → 절전 해제
+[13:12:59] [#5 s9plus] 난쟁이 비밀통로 중 AUTO OFF 감지 → AUTO 클릭
+[13:12:31] [#5 s9plus] 비전투/타이틀/로딩 화면 → 타이틀·재접속·접속 클릭 시도
+[13:12:25] [#5 s9plus] → 상태 전환: 4번 캐릭 / DWARF_HUNT
+[13:12:25] [#5 s9plus] ✅ 난쟁이 비밀통로 입장·순간이동·AUTO 완료
+[13:12:23] [#5 s9plus] 난쟁이 비밀통로 입장 후 AUTO OFF → AUTO 클릭
+[13:11:26] [#5 s9plus] ② 난쟁이 비밀통로 입장 시도
+[13:11:22] [#5 s9plus] → 상태 전환: 4번 캐릭 / DWARF_ENTER
+[13:11:22] [#5 s9plus] ✅ 물약 구매 완료
+[13:10:49] [#6 49] 절전모드 감지 → 밀어서 해제</pre>
+  </div>
+</body>
+</html>
